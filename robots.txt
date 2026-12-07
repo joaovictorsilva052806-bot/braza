@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://joaovictorsilva052806-bot.github.io/braza/sitemap.xml
