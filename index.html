@@ -112,6 +112,9 @@ footer{font-size:14px}footer p{max-width:80ch}footer a{color:var(--brass)}
 @media(max-width:480px){.logo small{display:none}}
 @media(max-width:760px){.hgrid{grid-template-columns:1fr}.shelf{max-width:520px;margin:0 auto}}
 @media(prefers-reduced-motion:no-preference){.flame{animation:fl 2.4s ease-in-out infinite;transform-origin:50% 100%}@keyframes fl{50%{transform:scaleY(1.12) scaleX(.94)}}}
+.passos{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.passos li{border:1px solid var(--line,rgba(255,106,43,.35));border-radius:10px;padding:12px 14px;line-height:1.4}
+.passos b{color:var(--brass-tx)}
 </style>
 </head>
 <body>
@@ -166,6 +169,11 @@ footer{font-size:14px}footer p{max-width:80ch}footer a{color:var(--brass)}
  <h2>Drops</h2>
  <p>Coleções pequenas, numeradas e com data para acabar. Encomenda com Pix; nada fica parado em estoque.</p>
  <div class="dgrid" id="dg"></div>
+ <ol class="passos" aria-label="Como funciona o pedido">
+  <li><b>1. Você chama</b> no WhatsApp e diz o nome.</li>
+  <li><b>2. Aprova a arte</b> antes de qualquer pagamento.</li>
+  <li><b>3. Paga e recebe</b>: Pix só depois da arte aprovada, entrega em mão.</li>
+ </ol>
  <p class="warn">Preços de lançamento sujeitos à confirmação do fornecedor. Imagens ilustrativas.</p>
 </div></section>
 
@@ -186,6 +194,14 @@ footer{font-size:14px}footer p{max-width:80ch}footer a{color:var(--brass)}
  <p>Peças de mesa feitas em impressora 3D por um parceiro da região, na cor e no nome que você quiser. Nada que vai na boca ou perto do calor: plástico de impressão amolece a partir de uns 60 °C.</p>
  <div class="dgrid" id="d3g"></div>
  <p class="warn">Preço sob consulta: cada peça é orçada pelo tamanho e pelo tempo de impressão. Você aprova a cor e o nome antes.</p>
+</div></section>
+
+<section class="band d3" id="churrasco"><div class="in">
+ <p class="kick">BRAZA Churrasco &amp; Bar</p>
+ <h2>Pra quem não fuma, também tem brasa.</h2>
+ <p>A mesma gravação, em peça de churrasco e de bar. Presente de amigo secreto, de padrinho ou brinde de fim de ano com a logo do seu comércio.</p>
+ <div class="dgrid" id="chg"></div>
+ <p class="warn">Preço sob consulta até fechar o fornecedor. Você aprova a arte antes; Pix só depois da arte aprovada.</p>
 </div></section>
 
 <div class="bar"><div class="in">
@@ -232,7 +248,7 @@ footer{font-size:14px}footer p{max-width:80ch}footer a{color:var(--brass)}
 <section class="band" id="regras"><div class="in">
  <h2>Regras da casa</h2>
  <div class="cols">
-  <div class="box"><h3>O que tem aqui</h3><ul><li>Só acessórios: isqueiros, cinzeiros, cortadores, umidores, cachimbo, palha de milho sem fumo e peças e limpeza de narguilé.</li><li>Só para maiores de 18 anos.</li><li>Sem fotos que glamourizam o fumo, sem promoção de consumo.</li></ul></div>
+  <div class="box"><h3>O que tem aqui</h3><ul><li>Só acessórios: isqueiros, cinzeiros, cortadores, umidores, cachimbo, palha de milho sem fumo e peças e limpeza de narguilé. E a linha Churrasco &amp; Bar, para quem não fuma.</li><li>Só para maiores de 18 anos.</li><li>Sem fotos que glamourizam o fumo, sem promoção de consumo.</li></ul></div>
   <div class="box"><h3>O que não tem, nem vai ter</h3><ul><li>Cigarro, charuto, fumo, palheiro pronto (com fumo) ou essência de narguilé: a lei proíbe anunciar e vender pela internet (Lei 9.294/1996, art. 3º-A; RDC Anvisa 840/2023, arts. 6º e 9º).</li><li>Cigarro eletrônico, pod ou refil: proibidos no Brasil (RDC Anvisa 855/2024).</li><li>Nada ligado a drogas. Pedido de gravação com esse tipo de referência é recusado.</li></ul></div>
   <div class="box quit"><h3>Quer parar? <b>Tem ajuda grátis.</b></h3><p>O SUS oferece tratamento gratuito para parar de fumar, com apoio e remédio. Ligue <b>136</b> (Disque Saúde) ou procure a unidade de saúde do seu bairro. Uma sessão de narguilé pode equivaler à fumaça de dezenas de cigarros, segundo o INCA.</p><p><a href="https://www.gov.br/inca/pt-br">Tratamento no SUS (INCA)</a></p></div>
  </div>
@@ -375,9 +391,14 @@ $("kits").innerHTML = KITS.map(k => `<a href="#atelie"><span class="ic">${ico(k.
 const DROPS = [
  {n:"Drop 001 · Ferro",selo:"em breve · 30 peças numeradas",d:"Isqueiro de metal com arte de artista brasileiro, gravado a laser e numerado de 1 a 30.",p:"R$ 89",i:"isq"},
  {n:"Drop 002 · Hotel",selo:"kit com 3 caixas",d:"Caixas de fósforos pretas, estilo hotel, com o seu nome. O presente barato que todo mundo fotografa.",p:"R$ 29",i:"enr"},
- {n:"Kit Natal",selo:"até 20/12",d:"Isqueiro com o seu nome + caixa de fósforos + cartão escrito à mão, em caixa preta.",p:"R$ 119",i:"isq"}
+ {n:"Kit Natal",selo:"pedidos até 18/12",d:"Isqueiro com o seu nome + caixa de fósforos + cartão escrito à mão, em caixa preta.",p:"R$ 119",i:"isq"}
 ];
 $("dg").innerHTML = DROPS.map(d => `<article class="drop"><span class="selo">${esc(d.selo)}</span><svg viewBox="0 0 34 34" aria-hidden="true">${I[d.i]}</svg><h3>${esc(d.n)}</h3><p>${esc(d.d)}</p><div class="pz">${esc(d.p)}</div><a class="btn b1" href="https://wa.me/${CASA.wa}?text=${encodeURIComponent((/breve/.test(d.selo) ? "Oi! Quero entrar na lista de espera do " : "Oi! Quero o ") + d.n + " da BRAZA.")}" rel="noopener" target="_blank">${/breve/.test(d.selo) ? "Entrar na lista" : "Quero esse"}</a></article>`).join("");
+const CHURR = [
+ {n:"Tábua de churrasco gravada",selo:"com o nome ou a logo",d:"Tábua de madeira com nome, frase curta ou a logo do seu comércio gravada a laser."},
+ {n:"Abridor de garrafa gravado",selo:"presente de bar",d:"Abridor de metal com nome ou data. Cabe no amigo secreto e no brinde de fim de ano."},
+ {n:"Chaveiro de couro gravado",selo:"brinde em quantidade",d:"Chaveiro com iniciais ou a logo da empresa. Bom para brinde de cliente, a partir de 10 peças."}
+];
 const D3 = [
  {n:"Suporte de isqueiro",selo:"com o seu nome",d:"Base de mesa que deixa o isqueiro em pé e à mão. Nome em relevo na frente."},
  {n:"Organizador de mesa",selo:"3 nichos",d:"Isqueiro, cortador e piteiras guardados no mesmo lugar, sem bagunça na mesa."},
@@ -385,6 +406,7 @@ const D3 = [
  {n:"Placa BRAZA para tabacaria",selo:"para lojas",d:"Placa de balcão com a logo da sua loja e o aviso de venda só para maiores de 18."}
 ];
 $("d3g").innerHTML = D3.map(d => `<article class="drop"><span class="selo">${esc(d.selo)}</span><h3>${esc(d.n)}</h3><p>${esc(d.d)}</p><div class="pz">Sob consulta</div><a class="btn b1" href="https://wa.me/${CASA.wa}?text=${encodeURIComponent("Oi! Quero orçar a peça 3D: " + d.n + " (BRAZA).")}" rel="noopener" target="_blank">Pedir orçamento</a></article>`).join("");
+$("chg").innerHTML = CHURR.map(d => `<article class="drop"><span class="selo">${esc(d.selo)}</span><h3>${esc(d.n)}</h3><p>${esc(d.d)}</p><div class="pz">Sob consulta</div><a class="btn b1" href="https://wa.me/${CASA.wa}?text=${encodeURIComponent("Oi! Quero orçar: " + d.n + " (BRAZA Churrasco & Bar).")}" rel="noopener" target="_blank">Orçar no WhatsApp</a></article>`).join("");
 { const r = PROMO.total - PROMO.vendidos; $("restam").textContent = r > 0 ? `Restam ${r} de ${PROMO.total}.` : "Lote de lançamento esgotado."; }
 $("wafix").href = `https://wa.me/${CASA.wa}?text=${encodeURIComponent("Oi! Vim pelo site da BRAZA e quero um isqueiro gravado.")}`;
 let cur = "tudo", termo = "";
