@@ -201,7 +201,7 @@ footer{font-size:14px}footer p{max-width:80ch}footer a{color:var(--brass)}
  <h2>Pra quem não fuma, também tem brasa.</h2>
  <p>A mesma gravação, em peça de churrasco e de bar. Presente de amigo secreto, de padrinho ou brinde de fim de ano com a logo do seu comércio.</p>
  <div class="dgrid" id="chg"></div>
- <p class="warn">Preço sob consulta até fechar o fornecedor. Você aprova a arte antes; Pix só depois da arte aprovada.</p>
+ <p class="warn">Você aprova a arte antes; Pix só depois da arte aprovada. Pronto em até 7 dias, entrega em mão em Divinópolis e Oliveira. Brinde de Natal: pedidos até 18/12.</p>
 </div></section>
 
 <div class="bar"><div class="in">
@@ -395,9 +395,9 @@ const DROPS = [
 ];
 $("dg").innerHTML = DROPS.map(d => `<article class="drop"><span class="selo">${esc(d.selo)}</span><svg viewBox="0 0 34 34" aria-hidden="true">${I[d.i]}</svg><h3>${esc(d.n)}</h3><p>${esc(d.d)}</p><div class="pz">${esc(d.p)}</div><a class="btn b1" href="https://wa.me/${CASA.wa}?text=${encodeURIComponent((/breve/.test(d.selo) ? "Oi! Quero entrar na lista de espera do " : "Oi! Quero o ") + d.n + " da BRAZA.")}" rel="noopener" target="_blank">${/breve/.test(d.selo) ? "Entrar na lista" : "Quero esse"}</a></article>`).join("");
 const CHURR = [
- {n:"Tábua de churrasco gravada",selo:"com o nome ou a logo",d:"Tábua de madeira com nome, frase curta ou a logo do seu comércio gravada a laser."},
- {n:"Abridor de garrafa gravado",selo:"presente de bar",d:"Abridor de metal com nome ou data. Cabe no amigo secreto e no brinde de fim de ano."},
- {n:"Chaveiro de couro gravado",selo:"brinde em quantidade",d:"Chaveiro com iniciais ou a logo da empresa. Bom para brinde de cliente, a partir de 10 peças."}
+ {n:"Tábua de churrasco gravada",selo:"com o nome ou a logo",d:"Tábua de madeira com nome, frase curta ou a logo do seu comércio gravada a laser.",p:"a partir de R$ 129"},
+ {n:"Abridor de garrafa gravado",selo:"amigo secreto",d:"Abridor de madeira com ímã, nome ou data gravados. Cabe no amigo secreto de até R$ 50.",p:"R$ 49"},
+ {n:"Brinde do seu comércio",selo:"20 ou 50 peças",d:"Chaveiro-abridor de metal com a logo do seu bar, barbearia, academia ou oficina. O cliente leva a sua marca no bolso o ano inteiro.",p:"20 por R$ 249 · 50 por R$ 449"}
 ];
 const D3 = [
  {n:"Suporte de isqueiro",selo:"com o seu nome",d:"Base de mesa que deixa o isqueiro em pé e à mão. Nome em relevo na frente."},
@@ -406,7 +406,7 @@ const D3 = [
  {n:"Placa BRAZA para tabacaria",selo:"para lojas",d:"Placa de balcão com a logo da sua loja e o aviso de venda só para maiores de 18."}
 ];
 $("d3g").innerHTML = D3.map(d => `<article class="drop"><span class="selo">${esc(d.selo)}</span><h3>${esc(d.n)}</h3><p>${esc(d.d)}</p><div class="pz">Sob consulta</div><a class="btn b1" href="https://wa.me/${CASA.wa}?text=${encodeURIComponent("Oi! Quero orçar a peça 3D: " + d.n + " (BRAZA).")}" rel="noopener" target="_blank">Pedir orçamento</a></article>`).join("");
-$("chg").innerHTML = CHURR.map(d => `<article class="drop"><span class="selo">${esc(d.selo)}</span><h3>${esc(d.n)}</h3><p>${esc(d.d)}</p><div class="pz">Sob consulta</div><a class="btn b1" href="https://wa.me/${CASA.wa}?text=${encodeURIComponent("Oi! Quero orçar: " + d.n + " (BRAZA Churrasco & Bar).")}" rel="noopener" target="_blank">Orçar no WhatsApp</a></article>`).join("");
+$("chg").innerHTML = CHURR.map(d => `<article class="drop"><span class="selo">${esc(d.selo)}</span><h3>${esc(d.n)}</h3><p>${esc(d.d)}</p><div class="pz">${esc(d.p)}</div><a class="btn b1" href="https://wa.me/${CASA.wa}?text=${encodeURIComponent("Oi! Quero: " + d.n + " (BRAZA Churrasco & Bar). " + (/comércio/.test(d.n) ? "Meu comércio é: " : "O nome para gravar é: "))}" rel="noopener" target="_blank">${/comércio/.test(d.n) ? "Pedir a arte grátis" : "Quero esse"}</a></article>`).join("");
 { const r = PROMO.total - PROMO.vendidos; $("restam").textContent = r > 0 ? `Restam ${r} de ${PROMO.total}.` : "Lote de lançamento esgotado."; }
 $("wafix").href = `https://wa.me/${CASA.wa}?text=${encodeURIComponent("Oi! Vim pelo site da BRAZA e quero um isqueiro gravado.")}`;
 let cur = "tudo", termo = "";
